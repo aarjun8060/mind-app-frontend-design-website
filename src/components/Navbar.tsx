@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useAnimation, useInView, useScroll, useTransform } from 'framer-motion';
+import { CONTENT_DATA } from '@/constants';
 
 // Mock images - replace with actual images
 const heroImage = "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop";
@@ -30,12 +31,16 @@ const Navbar = () => {
         scrolled ? 'glass-effect shadow-medium' : 'bg-transparent'
       } px-4 sm:px-6 py-3 sm:py-4`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <div className="w-11/12 mx-auto flex items-center justify-between">
         <motion.div
           whileHover={{ scale: 1.05 }}
           className="text-xl sm:text-2xl font-heading font-bold text-foreground"
         >
-          MINDFULLY MADE
+          <img 
+            src={CONTENT_DATA.LOGO_URL}
+            alt="Logo"
+            className="h-10 w-10"
+          />
         </motion.div>
         
         {/* Desktop Menu */}

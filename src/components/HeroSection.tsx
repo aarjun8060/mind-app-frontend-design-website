@@ -4,6 +4,8 @@ import heroImage from '@/assets/hero-workspace.jpg';
 import portfolioImage1 from '@/assets/portfolio-branding.jpg';
 import portfolioImage2 from '@/assets/portfolio-packaging.jpg';
 import portfolioImage3 from '@/assets/portfolio-web.jpg';
+import HeroSectionImprove from './heroSectionImprove';
+import { CONTENT_DATA } from '@/constants';
 
 const HeroSection = () => {
   const [hoveredImage, setHoveredImage] = useState<number | null>(null);
@@ -70,13 +72,13 @@ const HeroSection = () => {
         <div className="absolute bottom-40 right-20 w-40 h-40 rounded-full bg-accent/10 blur-3xl"></div>
       </div>
 
-      <div className="container mx-auto px-6 h-full py-24 flex items-center">
-        <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
+      <div className=" mx-auto h-full py-24 flex items-center relative">
+        <div className="grid lg:grid-cols-2 gap-16 items-center w-full ">
           <motion.div
             variants={textVariants}
             initial="hidden"
             animate={controls}
-            className="space-y-8"
+            className="space-y-8 md:pl-16"
           >
             <motion.div variants={itemVariants} className="space-y-4">
               <motion.p 
@@ -89,17 +91,15 @@ const HeroSection = () => {
                 variants={itemVariants}
                 className="hero-text"
               >
-                We create intuitive, creative
-                <span className="block text-gradient">solutions that elevate</span>
-                and inspire brands to
-                <span className="block">captivate hearts and minds.</span>
+               Grow Your Brand with 
+                <span className="block text-gradient">360° Creative and</span>
+                <span className="block">Consulting Solutions</span>
               </motion.h1>
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-6">
               <p className="subheading max-w-lg">
-                We design strategic visual stories that your audience will love, engaging 
-                with outstanding experiences and artwork.
+               End-to-end branding, websites, content, PR, and performance for fashion, beauty, and lifestyle brands.
               </p>
               
               <motion.div 
@@ -112,7 +112,7 @@ const HeroSection = () => {
                   className="bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium 
                            hover:shadow-medium transition-all duration-300"
                 >
-                  Our Services
+                  {CONTENT_DATA.HOME.BOOK_BUTTON_TEXT}
                 </motion.button>
                 
                 <motion.a
@@ -127,69 +127,8 @@ const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Sidebar - Preview Images */}
-          <motion.div
-            variants={sidebarVariants}
-            initial="hidden"
-            animate={controls}
-            className="relative"
-          >
-            <div className="relative h-[600px] bg-card rounded-2xl shadow-medium overflow-hidden">
-              {/* Main Background Image */}
-              <div className="absolute inset-0">
-                <img 
-                  src={heroImage}
-                  alt="Creative Workspace"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent"></div>
-              </div>
-
-              {/* Floating Preview Images */}
-              <div className="absolute right-6 top-1/2 -translate-y-1/2 space-y-4">
-                {images.map((image, index) => (
-                  <motion.div
-                    key={image.id}
-                    variants={imageVariants}
-                    initial="rest"
-                    whileHover="hover"
-                    animate={hoveredImage === image.id ? "hover" : "rest"}
-                    onHoverStart={() => setHoveredImage(image.id)}
-                    onHoverEnd={() => setHoveredImage(null)}
-                    className="relative group cursor-pointer"
-                  >
-                    <div className="w-24 h-32 rounded-lg overflow-hidden shadow-soft glass-effect border border-border/20">
-                      <img 
-                        src={image.src}
-                        alt={image.alt}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                      />
-                    </div>
-                    
-                    {/* Tooltip */}
-                    <motion.div
-                      initial={{ opacity: 0, x: 10 }}
-                      animate={{ 
-                        opacity: hoveredImage === image.id ? 1 : 0,
-                        x: hoveredImage === image.id ? -10 : 10
-                      }}
-                      className="absolute right-full top-1/2 -translate-y-1/2 mr-4 
-                               bg-card border border-border rounded-lg px-3 py-2 shadow-medium
-                               whitespace-nowrap"
-                    >
-                      <p className="text-sm font-medium text-foreground">{image.title}</p>
-                      <div className="absolute left-full top-1/2 -translate-y-1/2 
-                                    border-l-4 border-l-card border-y-4 border-y-transparent"></div>
-                    </motion.div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            {/* Decorative Elements */}
-            <div className="absolute -top-4 -right-4 w-8 h-8 bg-primary rounded-full opacity-60 float-animation"></div>
-            <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-accent rounded-full opacity-40 float-animation" style={{ animationDelay: '2s' }}></div>
-          </motion.div>
+          <HeroSectionImprove/>
+        
         </div>
       </div>
 
